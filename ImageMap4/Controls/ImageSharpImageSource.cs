@@ -195,14 +195,14 @@ public sealed class ImageSharpImageSource<TPixel> : BitmapSource
                     for (int x = 0; x < sourceRect.Width; x++)
                     {
                         Rgba32 dest = default(Rgba32);
-                        this.source[x, y].ToRgba32(ref dest);
+                        var dest2 = this.source[x, y].ToRgba32();
 
                         // Write sRGB (non-linear) since it is implied by
                         // the pixel format we chose.
-                        pPixel->G = dest.G;
-                        pPixel->R = dest.R;
-                        pPixel->B = dest.B;
-                        pPixel->A = dest.A;
+                        pPixel->G = dest2.G;
+                        pPixel->R = dest2.R;
+                        pPixel->B = dest2.B;
+                        pPixel->A = dest2.A;
 
                         pPixel++;
                     }

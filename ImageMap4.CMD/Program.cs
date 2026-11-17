@@ -203,7 +203,7 @@ for (int i = 1; i < args.Length; i++)
             ResizeMode fill = ResizeMode.Max;
             IColorAlgorithm algorithm = new SimpleAlgorithm();
             IDither? dither = null;
-            Rgba32 background = Color.Transparent;
+            Color background = Color.Transparent;
             long? startingId = null;
             while (i < args.Length - 1)
             {

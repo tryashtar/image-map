@@ -64,7 +64,7 @@ internal class YamlColorConverter : IYamlTypeConverter
     {
         var scalar = parser.Consume<Scalar>();
         Color.TryParse(scalar.Value, out var color);
-        return color;
+        return color.ToPixel<Rgba32>();
     }
 
     public void WriteYaml(IEmitter emitter, object? value, Type type)

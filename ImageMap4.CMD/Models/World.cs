@@ -96,5 +96,5 @@ public abstract class World
     }
 }
 
-public record ImportSettings(PreviewImage Preview, int Width, int Height, Lazy<IResampler> Sampler, ResizeMode ResizeMode, Rgba32 BackgroundColor, ProcessSettings ProcessSettings);
+public record ImportSettings(PreviewImage Preview, int Width, int Height, Lazy<IResampler> Sampler, ResizeMode ResizeMode, Color BackgroundColor, ProcessSettings ProcessSettings);
 public record ProcessSettings(IDither? Dither, IColorAlgorithm Algorithm);

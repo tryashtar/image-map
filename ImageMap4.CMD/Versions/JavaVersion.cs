@@ -100,7 +100,7 @@ public class JavaVersionBuilder
         };
     }
 
-    private IEnumerable<Color> GetPalette()
+    private IEnumerable<Rgba32> GetPalette()
     {
         foreach (var color in BaseColors)
         {
@@ -127,7 +127,7 @@ public class JavaVersion : IJavaVersion
 {
     private readonly Color[] Palette;
     private readonly Dictionary<byte, Rgba32> ColorMap = new();
-    private readonly Dictionary<Color, byte> ReverseColorMap = new();
+    private readonly Dictionary<Rgba32, byte> ReverseColorMap = new();
     public NbtTemplate MapMaker { get; init; }
     public NbtTemplate? StructureMaker { get; init; }
     public NbtTemplate? ChestMaker { get; init; }
@@ -142,16 +142,17 @@ public class JavaVersion : IJavaVersion
     public int? DataVersion { get; init; }
     public bool SupportsGlowFrames { get; init; }
     public bool SupportsInvisibleFrames { get; init; }
-    public JavaVersion(string name, IEnumerable<Color> palette)
+    public JavaVersion(string name, IEnumerable<Rgba32> palette)
     {
         Name = name;
-        Palette = palette.ToArray();
-        for (byte i = 0; i < Palette.Length; i++)
+        var arrayPalette = palette.ToArray();
+        for (byte i = 0; i < arrayPalette.Length; i++)
         {
-            ColorMap[i] = Palette[i];
-            if (!ReverseColorMap.ContainsKey(Palette[i]))
-                ReverseColorMap[Palette[i]] = i;
+            ColorMap[i] = arrayPalette[i];
+            if (!ReverseColorMap.ContainsKey(arrayPalette[i]))
+                ReverseColorMap[arrayPalette[i]] = i;
         }
+        Palette = arrayPalette.Select(x => Color.FromPixel(x)).ToArray();
     }
 
     public ReadOnlyMemory<Color> GetPalette() => Palette;

@@ -53,7 +53,7 @@ public struct CustomQuantizer<TPixel> : IQuantizer<TPixel> where TPixel : unmana
     public readonly IndexedImageFrame<TPixel> QuantizeFrame(ImageFrame<TPixel> source, Rectangle bounds)
         => QuantizerUtilities.QuantizeFrame(ref Unsafe.AsRef(this), source, bounds);
 
-    public void AddPaletteColors(Buffer2DRegion<TPixel> pixelRegion)
+    public void AddPaletteColors(in Buffer2DRegion<TPixel> pixelRegion)
     {
     }
 
@@ -88,8 +88,8 @@ public class PixelMap<TPixel> : IDisposable where TPixel : unmanaged, IPixel<TPi
     {
         ref TPixel paletteRef = ref MemoryMarshal.GetReference(this.Palette.Span);
         Unsafe.SkipInit(out Rgba32 rgba);
-        color.ToRgba32(ref rgba);
-        if (!this.cache.TryGetValue(rgba, out short index))
+        var rgba2 = color.ToRgba32();
+        if (!this.cache.TryGetValue(rgba2, out short index))
             return this.GetClosestColorSlow(rgba, ref paletteRef, out match);
         match = Unsafe.Add(ref paletteRef, index);
         return index;

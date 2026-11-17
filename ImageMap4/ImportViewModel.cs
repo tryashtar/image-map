@@ -109,7 +109,7 @@ public class ImportViewModel : ObservableObject
         new AlgorithmOption("Oklab", new OkLabAlgorithm())
     }.AsReadOnly();
 
-    public record BackgroundColorOption(Brush Brush, Rgba32 Pixel);
+    public record BackgroundColorOption(Brush Brush, SixLabors.ImageSharp.Color Pixel);
     public BackgroundColorOption BackgroundColorChoice
     {
         get { return BackgroundColorOptions[Properties.Settings.Default.BackgroundColorChoice]; }
